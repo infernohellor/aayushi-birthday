@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Aayushi's 14th Birthday Party — Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: 1080px 1350px; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; }
+  .poster {
+    position: relative; width: 1080px; height: 1350px; overflow: hidden;
+    background-color: #f3d3d0;
+    background-image:
+      radial-gradient(circle at center, rgba(231,160,168,.8) 3px, transparent 3.7px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='27.7' viewBox='0 0 14 24.25'%3E%3Cpath d='M7 0 L14 4.04 L14 12.12 L7 16.16 L0 12.12 L0 4.04 Z M7 16.16 L7 24.25' fill='none' stroke='%23d79aa1' stroke-opacity='.42' stroke-width='.6'/%3E%3C/svg%3E");
+    background-size: 54px 54px, 16px 27.7px;
+    background-position: 27px 27px, 0 0;
+    font-family: "Montserrat", sans-serif; color: #2a1a1c;
+  }
+  svg.layer { position: absolute; inset: 0; width: 1080px; height: 1350px; overflow: visible; }
+
+  .t { position: absolute; left: 0; right: 0; text-align: center; margin: 0; }
+  .kicker { top: 196px; font-size: 21px; font-weight: 600; letter-spacing: .36em; padding-left: .36em; color: #8f1d2c; text-transform: uppercase; }
+  .name { top: 240px; font-size: 78px; font-weight: 500; line-height: 1.1; }
+  .script { top: 330px; font-family: "Great Vibes", cursive; font-size: 190px; line-height: 1; color: #8f1d2c;
+    text-shadow: 0 3px 0 #fbf6f0, 0 10px 20px rgba(143,29,44,.15); }
+  .party { top: 532px; font-size: 82px; font-weight: 500; letter-spacing: .05em; padding-left: .05em; line-height: 1.1; }
+
+  .details { position: absolute; left: 215px; top: 655px; width: 440px; }
+  .rule { width: 92px; height: 5px; border-radius: 3px; background: #2a1a1c; }
+  .d { margin: 20px 0; font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 42px; line-height: 1.16;
+       font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+  .d b { color: #8f1d2c; font-weight: 600; }
+  .closing { top: 1080px; font-family: "Great Vibes", cursive; font-size: 70px; line-height: 1; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <svg class="layer" viewBox="0 0 1080 1350" aria-hidden="true">
+    <g id="defs"></g>
+    <defs>
+      <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#8f1d2c" flood-opacity=".18"/>
+      </filter>
+      <filter id="bowShadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#5e0f1b" flood-opacity=".25"/>
+      </filter>
+    </defs>
+    <!-- frame: 1000×1400 art box mapped to the poster -->
+    <g transform="translate(70 40) scale(.94 .9)">
+      <path id="pFill" fill="#f6eee6" filter="url(#soft)"/>
+      <path id="pRib" fill="none" stroke="#8f1d2c" stroke-width="7" stroke-linejoin="round"/>
+      <path id="pHi" fill="none" stroke="#c6485b" stroke-width="1.6" opacity=".7"/>
+    </g>
+    <!-- cake -->
+    <g transform="translate(630 690) scale(1.1)" filter="url(#bowShadow)" id="pCake"></g>
+    <!-- corner bows -->
+    <g filter="url(#bowShadow)">
+      <use href="#bow" x="0" y="0" width="230" height="196" transform="translate(70 30) rotate(-16 115 98)"/>
+      <use href="#bow" x="0" y="0" width="230" height="196" transform="translate(780 30) rotate(16 115 98)"/>
+      <use href="#bow" x="0" y="0" width="230" height="196" transform="translate(70 1130) rotate(-10 115 98)"/>
+      <use href="#bow" x="0" y="0" width="230" height="196" transform="translate(780 1130) rotate(10 115 98)"/>
+    </g>
+  </svg>
+
+  <p class="t kicker">You're invited!</p>
+  <p class="t name">Aayushi's 14th</p>
+  <p class="t script">Birthday</p>
+  <p class="t party">PARTY</p>
+
+  <div class="details">
+    <div class="rule"></div>
+    <p class="d">2nd December, 2026</p>
+    <p class="d">Start at 4pm – 7pm</p>
+    <p class="d">HC Floor, Al Khair<br>Building, DSO</p>
+    <p class="d">Dress code: <b>Pink!</b></p>
+    <div class="rule"></div>
+  </div>
+
+  <p class="t closing">Hope to see you there!</p>
+</div>
+<script src="../js/art.js"></script>
+<script>
+  // <defs> content must live inside an SVG; parse it via a throwaway SVG wrapper.
+  var tmp = new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">' + Art.DEFS + '</svg>', "image/svg+xml");
+  var host = document.getElementById("defs");
+  Array.prototype.forEach.call(tmp.documentElement.childNodes, function (n) { host.appendChild(document.importNode(n, true)); });
+  ["pFill", "pRib", "pHi"].forEach(function (id) { document.getElementById(id).setAttribute("d", Art.FRAME); });
+  var cake = new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">' + Art.cake() + '</svg>', "image/svg+xml");
+  var cg = document.getElementById("pCake");
+  Array.prototype.forEach.call(cake.documentElement.childNodes, function (n) { cg.appendChild(document.importNode(n, true)); });
+</script>
+</body>
+</html>

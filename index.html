@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aayushi's 14th Birthday Party · 2nd December 2026</title>
+  <meta name="description" content="You're invited to Aayushi's 14th Birthday Party. 2nd December 2026, 4pm – 7pm, HC Floor, Al Khair Building, DSO. Dress code: Pink!">
+  <meta property="og:title" content="You're invited! · Aayushi's 14th Birthday Party">
+  <meta property="og:description" content="2nd December 2026 · 4pm – 7pm · HC Floor, Al Khair Building, DSO · Dress code: Pink!">
+  <meta property="og:image" content="poster/aayushi-birthday-poster.png">
+  <meta name="theme-color" content="#f4d3d1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath fill='%238f1d2c' d='M0 3.2C0 1.4 1.4 0 3.1 0 4.2 0 5.2.6 5.7 1.5 6.2.6 7.2 0 8.3 0 10 0 11.4 1.4 11.4 3.2 11.4 6.6 5.7 10 5.7 10S0 6.6 0 3.2Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-intro">
+  <!-- shared SVG symbols (filled by art.js) -->
+  <svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+
+  <div class="bg" aria-hidden="true"></div>
+  <canvas id="hearts" aria-hidden="true"></canvas>
+  <div class="flash" aria-hidden="true"></div>
+
+  <!-- ============ Controls ============ -->
+  <div class="controls">
+    <button class="ctrl" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn music on">
+      <svg class="ic ic--off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+      <svg class="ic ic--on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg>
+      <span class="ctrl__label">Music</span>
+    </button>
+    <button class="ctrl ctrl--replay" id="replayBtn" type="button" aria-label="Replay the opening">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      <span class="ctrl__label">Replay</span>
+    </button>
+  </div>
+
+  <!-- ============ INTRO ============ -->
+  <section class="intro" id="intro" aria-label="Opening">
+    <p class="intro__eyebrow" data-intro>
+      <svg class="mini-heart" viewBox="0 0 11.4 10" aria-hidden="true"><use href="#heart"/></svg>
+      A Special Invitation
+      <svg class="mini-heart" viewBox="0 0 11.4 10" aria-hidden="true"><use href="#heart"/></svg>
+    </p>
+
+    <div class="envelope" id="envelope" data-intro>
+      <div class="env__back"></div>
+
+      <div class="env__card" id="envCard" aria-hidden="true">
+        <span class="env__card-name">Aayushi's 14th</span>
+        <span class="env__card-script">Birthday</span>
+        <svg class="env__card-heart" viewBox="0 0 11.4 10"><use href="#heart"/></svg>
+      </div>
+
+      <svg class="env__pocket" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0 L300 228 L0 400 Z" fill="#f3e3dc"/>
+        <path d="M600 0 L300 228 L600 400 Z" fill="#f3e3dc"/>
+        <path d="M0 400 L300 192 L600 400 Z" fill="#f7ebe5"/>
+        <path d="M0 400 L300 192 L600 400" fill="none" stroke="#c97c88" stroke-width="1.2" vector-effect="non-scaling-stroke" opacity=".7"/>
+        <path d="M0 0 L300 228 L600 0" fill="none" stroke="#c97c88" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".45"/>
+        <path d="M.5 0 V399.5 H599.5 V0" fill="none" stroke="#8f1d2c" stroke-width="1.2" vector-effect="non-scaling-stroke" opacity=".55"/>
+      </svg>
+
+      <div class="env__flap" id="envFlap">
+        <svg viewBox="0 0 600 262" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0 L600 0 L300 252 Z" fill="#f8ede7"/>
+          <path d="M0 0 L300 252 L600 0" fill="none" stroke="#8f1d2c" stroke-width="1.3" vector-effect="non-scaling-stroke" opacity=".7"/>
+        </svg>
+      </div>
+
+      <!-- ribbon wrapped around the envelope -->
+      <div class="env__ribbon env__ribbon--l" id="ribbonL" aria-hidden="true"></div>
+      <div class="env__ribbon env__ribbon--r" id="ribbonR" aria-hidden="true"></div>
+      <svg class="env__bow" id="envBow" viewBox="0 0 200 170" aria-hidden="true"><use href="#bow"/></svg>
+
+      <button class="seal" id="seal" type="button" aria-label="Break the seal and open the invitation">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <radialGradient id="waxG" cx=".35" cy=".3" r=".8">
+              <stop offset="0" stop-color="#c9485d"/>
+              <stop offset=".5" stop-color="#8f1d2c"/>
+              <stop offset="1" stop-color="#560a17"/>
+            </radialGradient>
+          </defs>
+          <path fill="url(#waxG)" d="M50 3c6 0 9 4 14 5s10-1 13 3 2 9 5 13 8 6 8 12-4 8-4 14 4 9 2 14-7 6-10 10-3 9-8 11-10-1-15 0-8 5-14 5-9-4-14-5-10 2-13-2-2-9-5-13-8-6-8-12 4-8 4-14-4-9-2-14 7-6 10-10 3-9 8-11 10 1 15 0 8-5 14-5z"/>
+          <circle cx="50" cy="50" r="30" fill="none" stroke="#5a0a17" stroke-width="1.5" opacity=".6"/>
+          <circle cx="50" cy="50" r="26" fill="none" stroke="#e7909e" stroke-width=".6" opacity=".55"/>
+          <use href="#heart" x="36" y="38" width="28" height="25" fill="#5a0a17" opacity=".75"/>
+          <use href="#heart" x="36" y="37" width="28" height="25" fill="#f2a7b3" opacity=".45"/>
+        </svg>
+      </button>
+    </div>
+
+    <button class="btn-open" id="openBtn" type="button" data-intro>Open Invitation</button>
+    <p class="intro__hint" data-intro>or tap the seal</p>
+  </section>
+
+  <!-- ============ INVITATION ============ -->
+  <main class="invite" id="invite" aria-label="Invitation" aria-hidden="true">
+    <article class="card" id="card">
+      <svg class="card__frame" viewBox="0 0 1000 1400" preserveAspectRatio="none" aria-hidden="true">
+        <path class="frame-fill" id="frameFill"/>
+        <path class="frame-ribbon" id="frameRibbon"/>
+        <path class="frame-ribbon frame-ribbon--hi" id="frameRibbonHi"/>
+      </svg>
+      <svg class="bow bow--tl" viewBox="0 0 200 170" aria-hidden="true"><use href="#bow"/></svg>
+      <svg class="bow bow--tr" viewBox="0 0 200 170" aria-hidden="true"><use href="#bow"/></svg>
+      <svg class="bow bow--bl" viewBox="0 0 200 170" aria-hidden="true"><use href="#bow"/></svg>
+      <svg class="bow bow--br" viewBox="0 0 200 170" aria-hidden="true"><use href="#bow"/></svg>
+
+      <div class="card__content">
+        <p class="kicker" data-reveal>You're invited!</p>
+
+        <h1 class="title">
+          <span class="title__name" data-reveal>Aayushi's 14th</span>
+          <span class="title__script" id="scriptWord">Birthday</span>
+          <span class="title__party" data-reveal>Party</span>
+        </h1>
+
+        <div class="body">
+          <dl class="details">
+            <span class="rule" data-reveal aria-hidden="true"></span>
+            <div class="detail" data-reveal>
+              <dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg><span class="sr">Date</span></dt>
+              <dd>2nd December, 2026</dd>
+            </div>
+            <div class="detail" data-reveal>
+              <dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="sr">Time</span></dt>
+              <dd>Start at 4pm – 7pm</dd>
+            </div>
+            <div class="detail" data-reveal>
+              <dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span class="sr">Venue</span></dt>
+              <dd>HC Floor, Al Khair Building, DSO</dd>
+            </div>
+            <div class="detail" data-reveal>
+              <dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg><span class="sr">Dress code</span></dt>
+              <dd>Dress code: <strong>Pink!</strong></dd>
+            </div>
+            <span class="rule" data-reveal aria-hidden="true"></span>
+          </dl>
+
+          <svg class="cake" id="cake" viewBox="0 0 300 330" role="img" aria-label="Illustrated birthday cake with burgundy piping, pink bows and little hearts" data-reveal></svg>
+        </div>
+
+        <p class="closing" data-reveal>Hope to see you there!</p>
+      </div>
+    </article>
+
+    <div class="actions" data-reveal>
+      <a class="btn" href="poster/aayushi-birthday-poster.png" download>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+        Save invitation (image)
+      </a>
+      <a class="btn btn--ghost" href="poster/aayushi-birthday-poster.pdf" download>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+        Print version (PDF)
+      </a>
+    </div>
+  </main>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/confetti.browser.min.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
