@@ -14,7 +14,26 @@
   /* ---------- Art ---------- */
   $("#defs").innerHTML = window.Art.DEFS;
   $("#cake").innerHTML = window.Art.cake();
-  ["#frameFill", "#frameRibbon", "#frameRibbonHi"].forEach((id) => $(id).setAttribute("d", window.Art.FRAME));
+  ["#frameFill", "#frameRibbon", "#frameRibbonHi", "#frameStitch"].forEach((id) => $(id).setAttribute("d", window.Art.FRAME));
+
+  const EVENT = {
+    title: "Aayushi's 14th Birthday Party",
+    venue: "HC Floor, Al Khair Building, DSO",
+    blurb: "Dress code: Pink! Hope to see you there!",
+    start: new Date(2026, 11, 2, 16, 0, 0),
+    end: new Date(2026, 11, 2, 19, 0, 0),
+  };
+
+  const guest = (params.get("to") || "").replace(/\s+/g, " ").trim().slice(0, 40);
+  if (guest) {
+    const envTo = $("#envTo");
+    envTo.textContent = `For ${guest}`;
+    envTo.hidden = false;
+    const greeting = $("#greeting");
+    greeting.textContent = `Dear ${guest},`;
+    greeting.hidden = false;
+    document.title = `${guest}, you're invited · Aayushi's 14th Birthday Party`;
+  }
 
   const body = document.body;
   const intro = $("#intro");
@@ -199,8 +218,24 @@
     : null;
   const heartShape = shoot && window.confetti.shapeFromPath ? window.confetti.shapeFromPath({ path: window.Art.HEART }) : "circle";
 
+  const petalShape = shoot && window.confetti.shapeFromPath
+    ? window.confetti.shapeFromPath({ path: "M0 6C0 2 3 0 6 0s6 3 5 7c-1 5-6 8-8 9C1 13 0 10 0 6Z" })
+    : "circle";
+  function petals(count = 40) {
+    if (!shoot) return;
+    for (let i = 0; i < 4; i++) {
+      setTimeout(() => shoot({
+        particleCount: Math.round(count / 4), angle: 270, spread: 70, startVelocity: 6, gravity: 0.35, drift: (Math.random() - 0.5) * 1.2,
+        ticks: 520, decay: 0.95, scalar: 1.5, shapes: [petalShape], flat: false,
+        colors: ["#f3aab5", "#e58f9b", "#f7d0d5", "#c6485b"],
+        origin: { x: 0.15 + Math.random() * 0.7, y: -0.05 },
+      }), i * 220);
+    }
+  }
+
   function celebrate() {
     if (!shoot) return;
+    setTimeout(() => petals(48), 500);
     const common = { colors: PALETTE, ticks: 280, gravity: 0.6, decay: 0.92, scalar: 1.1, shapes: [heartShape, "circle"] };
     shoot({ ...common, particleCount: 60, spread: 90, startVelocity: 40, origin: { x: 0.5, y: 0.55 } });
     setTimeout(() => {
@@ -227,7 +262,8 @@
      States
      ======================================================= */
   function setInviteHidden() {
-    gsap.set(card, { opacity: 0, y: 40, scale: 0.94 });
+    gsap.set(card, { opacity: 0, y: 60, scale: 0.9, rotationX: 22, transformPerspective: 1200, transformOrigin: "50% 100%" });
+    gsap.set("#charm", { opacity: 0, y: -30 });
     gsap.set(".card__frame", { opacity: 0 });
     gsap.set(bows, { scale: 0, opacity: 0 });
     gsap.set(reveals, { opacity: 0, y: 14 });
@@ -240,7 +276,7 @@
     gsap.set(["#ribbonL", "#ribbonR"], { scaleX: 1, opacity: 1 });
     gsap.set("#envBow", { clearProps: "transform,opacity" });
     gsap.set(envCard, { yPercent: 0, scale: 1 });
-    gsap.set(envelope, { y: 0 });
+    gsap.set(envelope, { y: 0, rotation: 0 });
     gsap.set("[data-intro]", { clearProps: "opacity,transform" });
     gsap.set(".flash", { opacity: 0 });
     openBtn.disabled = false; seal.disabled = false;
@@ -254,12 +290,13 @@
     intro.inert = true; invite.inert = false;
 
     if (fast) {
-      gsap.set([card, ".card__frame", ...bows, ...reveals, script], { clearProps: "all" });
-      gsap.set([card, ".card__frame", ...bows, ...reveals, script], { opacity: 1 });
+      gsap.set([card, ".card__frame", "#charm", ...bows, ...reveals, script], { clearProps: "all" });
+      gsap.set([card, ".card__frame", "#charm", ...bows, ...reveals, script], { opacity: 1 });
       return;
     }
     gsap.timeline({ defaults: { ease: "expo.out" } })
-      .to(card, { opacity: 1, y: 0, scale: 1, duration: 1.2 })
+      .to(card, { opacity: 1, y: 0, scale: 1, rotationX: 0, duration: 1.5 })
+      .to("#charm", { opacity: 1, y: 0, duration: 1.2, ease: "bounce.out" }, 0.9)
       .to(".card__frame", { opacity: 1, duration: 0.8 }, 0)
       .to(bows, { scale: 1, opacity: 1, duration: 1, ease: "back.out(2.2)", stagger: 0.12 }, 0.25)
       .to(reveals[0], { opacity: 1, y: 0, duration: 0.9 }, 0.35)
@@ -267,7 +304,8 @@
       .to(script, { opacity: 1, clipPath: "inset(-20% -5% -30% -5%)", duration: 1.5, ease: "power2.inOut" }, 0.75)
       .to(titleParty, { opacity: 1, y: 0, duration: 1 }, 1.3)
       .to(rest.slice(1), { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, 1.5)
-      .fromTo("#cake", { scale: 0.85, rotation: -4 }, { scale: 1, rotation: 0, duration: 1.2, ease: "back.out(1.8)", transformOrigin: "50% 100%" }, 1.7)
+      .fromTo("#cake", { scale: 0.8, rotation: -5 }, { scale: 1, rotation: 0, duration: 1.3, ease: "elastic.out(1, 0.6)", transformOrigin: "50% 100%" }, 1.7)
+      .fromTo(".detail .ic", { scale: 0 }, { scale: 1, duration: 0.6, ease: "back.out(3)", stagger: 0.1, transformOrigin: "50% 50%" }, 1.6)
       .set(script, { clearProps: "clipPath" });
   }
 
@@ -277,6 +315,7 @@
   function openInvitation() {
     if (openBtn.disabled) return;
     openBtn.disabled = true; seal.disabled = true;
+    if (idle) idle.kill();
 
     if (reduceMotion) {
       gsap.to(intro, { autoAlpha: 0, duration: 0.4, onComplete: () => revealInvite(true) });
@@ -322,7 +361,8 @@
     window.scrollTo(0, 0);
     if (openInvitation.tl) openInvitation.tl.kill();
     gsap.killTweensOf([card, ...bows, ...reveals, script, flap, seal, envCard, envelope, hearts.state,
-      ".flash", ".card__frame", "#cake", "#envBow", "#ribbonL", "#ribbonR", "[data-intro]"]);
+      ".flash", ".card__frame", "#cake", "#charm", ".detail .ic", "#envBow", "#ribbonL", "#ribbonR", "[data-intro]"]);
+    startIdle();
     setInviteHidden();
     setIntroReady();
     gsap.set(hearts.state, { boost: 0 });
@@ -331,8 +371,182 @@
   }
 
   /* =======================================================
+     Make a wish: tap the cake to blow out the candles
+     ======================================================= */
+  const cakeEl = $("#cake"), cakeHint = $("#cakeHint");
+  let blown = false;
+  function smoke(flame) {
+    const NS = "http://www.w3.org/2000/svg";
+    const x = +flame.dataset.x, y = +flame.dataset.y;
+    for (let i = 0; i < 3; i++) {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", x); c.setAttribute("cy", y - 4); c.setAttribute("r", 3);
+      c.setAttribute("fill", "#c9b8bb");
+      cakeEl.appendChild(c);
+      gsap.to(c, {
+        attr: { cy: y - 40 - i * 10, cx: x + (Math.random() - 0.5) * 16, r: 7 + i * 2 },
+        opacity: 0, duration: 1.4 + i * 0.3, delay: i * 0.12, ease: "power1.out",
+        onComplete: () => c.remove(),
+      });
+    }
+  }
+  function toggleCandles() {
+    blown = !blown;
+    cakeEl.classList.toggle("is-out", blown);
+    cakeEl.setAttribute("aria-label", blown
+      ? "Birthday cake. The candles are blown out. Press to light them again."
+      : "Birthday cake with three lit candles. Press to blow them out.");
+    if (blown) {
+      if (!reduceMotion) $$(".flame", cakeEl).forEach(smoke);
+      cakeHint.textContent = "Tap again to relight the candles";
+      toast("Happy 14th, Aayushi! Make a wish \u2728");
+      sound.chime();
+      if (shoot) {
+        const r = cakeEl.getBoundingClientRect();
+        shoot({
+          particleCount: 40, spread: 100, startVelocity: 26, gravity: 0.6, ticks: 200, scalar: 1,
+          shapes: [heartShape, "circle"], colors: PALETTE,
+          origin: { x: (r.left + r.width / 2) / window.innerWidth, y: (r.top + r.height * 0.25) / window.innerHeight },
+        });
+      }
+    } else {
+      cakeHint.textContent = "Tap the cake to make a wish";
+      if (!reduceMotion) gsap.fromTo($$(".flame", cakeEl), { scale: 0.2 }, { scale: 1, duration: 0.5, ease: "back.out(3)", clearProps: "transform", stagger: 0.12 });
+    }
+  }
+  cakeEl.addEventListener("click", toggleCandles);
+  cakeEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleCandles(); }
+  });
+
+  /* =======================================================
+     Countdown
+     ======================================================= */
+  (() => {
+    const nums = { d: $('[data-unit="d"]'), h: $('[data-unit="h"]'), m: $('[data-unit="m"]'), s: $('[data-unit="s"]') };
+    const grid = $("#cdGrid"), label = $("#cdLabel"), stateEl = $("#cdState");
+    const prev = {};
+    function tick() {
+      const now = new Date();
+      if (now >= EVENT.start) {
+        grid.hidden = true; label.hidden = true; stateEl.hidden = false;
+        stateEl.textContent = now < EVENT.end ? "The party is happening now!" : "Thank you for celebrating with Aayushi!";
+        return;
+      }
+      const t = Math.floor((EVENT.start - now) / 1000);
+      const v = { d: Math.floor(t / 86400), h: Math.floor((t % 86400) / 3600), m: Math.floor((t % 3600) / 60), s: t % 60 };
+      for (const k in v) {
+        const txt = String(v[k]).padStart(2, "0");
+        if (prev[k] === txt) continue;
+        nums[k].textContent = txt;
+        if (prev[k] !== undefined && !reduceMotion && body.classList.contains("is-open")) {
+          gsap.fromTo(nums[k], { yPercent: -40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: "back.out(2)" });
+        }
+        prev[k] = txt;
+      }
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+
+  /* =======================================================
+     Add to calendar
+     ======================================================= */
+  const calBtn = $("#calBtn"), calMenu = $("#calMenu");
+  const closeCal = () => { calMenu.hidden = true; calBtn.setAttribute("aria-expanded", "false"); };
+  const stamp = (d) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}T${String(d.getHours()).padStart(2, "0")}0000`;
+  calBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = calMenu.hidden;
+    calMenu.hidden = !open;
+    calBtn.setAttribute("aria-expanded", String(open));
+    if (open) {
+      const q = new URLSearchParams({ action: "TEMPLATE", text: EVENT.title, dates: `${stamp(EVENT.start)}/${stamp(EVENT.end)}`, location: EVENT.venue, details: EVENT.blurb });
+      $("#gcalLink").href = `https://calendar.google.com/calendar/render?${q}`;
+      calMenu.querySelector("a").focus();
+    }
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".cal")) closeCal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !calMenu.hidden) { closeCal(); calBtn.focus(); } });
+  $("#gcalLink").addEventListener("click", () => setTimeout(closeCal, 50));
+  $("#icsBtn").addEventListener("click", () => {
+    const esc = (t) => t.replace(/[\\;,]/g, (m) => "\\" + m);
+    const now = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Aayushi Birthday Invitation//EN", "BEGIN:VEVENT",
+      "UID:aayushi-14th-birthday-2026@invitation", `DTSTAMP:${now}`,
+      `DTSTART:${stamp(EVENT.start)}`, `DTEND:${stamp(EVENT.end)}`,
+      `SUMMARY:${esc(EVENT.title)}`, `LOCATION:${esc(EVENT.venue)}`, `DESCRIPTION:${esc(EVENT.blurb)}`,
+      "BEGIN:VALARM", "TRIGGER:-PT2H", "ACTION:DISPLAY", `DESCRIPTION:${esc(EVENT.title)}`, "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: "aayushi-birthday.ics" });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    closeCal();
+    toast("Calendar file downloaded");
+  });
+
+  /* =======================================================
+     Share sheet with personalised links
+     ======================================================= */
+  const sheet = $("#shareSheet"), guestInput = $("#guestName"), shareUrlEl = $("#shareUrl"), nativeBtn = $("#nativeShare");
+  if (navigator.share) nativeBtn.hidden = false;
+  const buildLink = () => {
+    const base = location.href.split(/[?#]/)[0];
+    const name = guestInput.value.replace(/\s+/g, " ").trim().slice(0, 40);
+    return name ? `${base}?to=${encodeURIComponent(name)}` : base;
+  };
+  const refreshLink = () => { shareUrlEl.textContent = buildLink(); };
+  $("#shareBtn").addEventListener("click", () => {
+    closeCal(); refreshLink();
+    if (typeof sheet.showModal === "function") sheet.showModal(); else sheet.setAttribute("open", "");
+  });
+  guestInput.addEventListener("input", refreshLink);
+  sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
+  $("#copyLink").addEventListener("click", async () => {
+    const link = buildLink();
+    try { await navigator.clipboard.writeText(link); }
+    catch {
+      const ta = Object.assign(document.createElement("textarea"), { value: link });
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+    }
+    toast("Link copied!");
+  });
+  nativeBtn.addEventListener("click", async () => {
+    const name = guestInput.value.replace(/\s+/g, " ").trim();
+    try {
+      await navigator.share({
+        title: EVENT.title,
+        text: `${name ? name + ", you're" : "You're"} invited to Aayushi's 14th Birthday Party! 2nd December 2026, 4pm – 7pm at ${EVENT.venue}. Dress code: Pink!`,
+        url: buildLink(),
+      });
+    } catch { /* dismissed */ }
+  });
+
+  let toastTimer = 0;
+  function toast(msg) {
+    const el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("is-on"), 2600);
+  }
+
+  /* =======================================================
+     Envelope idle float
+     ======================================================= */
+  let idle = null;
+  function startIdle() {
+    if (reduceMotion) return;
+    if (idle) idle.kill();
+    idle = gsap.to(envelope, { y: -10, rotation: 0.6, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 1.2 });
+  }
+
+  /* =======================================================
      Boot
      ======================================================= */
+  startIdle();
   setInviteHidden();
   setIntroReady();
   invite.inert = true;
@@ -346,5 +560,8 @@
   } else if (params.has("open")) {
     gsap.set(intro, { autoAlpha: 0 });
     revealInvite(true);
+    if (params.get("ui") === "share") $("#shareBtn").click();
+    if (params.get("ui") === "cal") calBtn.click();
+    if (params.get("ui") === "wish") toggleCandles();
   }
 })();

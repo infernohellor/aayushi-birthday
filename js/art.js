@@ -38,6 +38,12 @@
       '<linearGradient id="cakeBody" x1="0" y1="0" x2="1" y2="0">' +
         '<stop offset="0" stop-color="#f3e7df"/><stop offset=".35" stop-color="#fffaf6"/><stop offset="1" stop-color="#eadbd2"/>' +
       '</linearGradient>' +
+      '<linearGradient id="flameG" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#fff8d6"/><stop offset=".45" stop-color="#ffc35c"/><stop offset="1" stop-color="#ff7d5a"/>' +
+      '</linearGradient>' +
+      '<radialGradient id="flameGlow">' +
+        '<stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>' +
+      '</radialGradient>' +
       '<linearGradient id="standG" x1="0" y1="0" x2="0" y2="1">' +
         '<stop offset="0" stop-color="#f6c9cf"/><stop offset="1" stop-color="#eaa9b3"/>' +
       '</linearGradient>' +
@@ -60,6 +66,20 @@
       out += bead(cx + Math.cos(a) * rx, cy + Math.sin(a) * ry, Math.cos(a) * 25, s);
     }
     return out;
+  }
+
+  function candles() {
+    return [126, 150, 174].map(function (x, i) {
+      var top = i === 1 ? 60 : 68;
+      return '<g class="candle">' +
+        '<rect x="' + (x - 4.5) + '" y="' + top + '" width="9" height="' + (116 - top) + '" rx="2.5" fill="#fbf6f0" stroke="#e3a3ad"/>' +
+        '<path d="M' + (x - 4.5) + ' ' + (top + 10) + ' l9 -5 M' + (x - 4.5) + ' ' + (top + 22) + ' l9 -5 M' + (x - 4.5) + ' ' + (top + 34) + ' l9 -5 M' + (x - 4.5) + ' ' + (top + 46) + ' l9 -5" stroke="#e58f9b" stroke-width="2.6"/>' +
+        '<line x1="' + x + '" y1="' + top + '" x2="' + x + '" y2="' + (top - 6) + '" stroke="#3a2629" stroke-width="1.6" stroke-linecap="round"/>' +
+        '<g class="flame" data-x="' + x + '" data-y="' + (top - 6) + '">' +
+          '<ellipse cx="' + x + '" cy="' + (top - 16) + '" rx="13" ry="17" fill="url(#flameGlow)"/>' +
+          '<path d="M' + x + ' ' + (top - 30) + ' C' + (x + 7) + ' ' + (top - 20) + ' ' + (x + 6) + ' ' + (top - 9) + ' ' + x + ' ' + (top - 6) + ' C' + (x - 6) + ' ' + (top - 9) + ' ' + (x - 7) + ' ' + (top - 20) + ' ' + x + ' ' + (top - 30) + 'Z" fill="url(#flameG)"/>' +
+        '</g></g>';
+    }).join("");
   }
 
   // Cake in a 300 × 330 box
@@ -92,10 +112,10 @@
       '<ellipse cx="150" cy="118" rx="80" ry="20" fill="#f0a6b1"/>' +
       '<ellipse cx="150" cy="116" rx="62" ry="13" fill="#f6bcc5"/>' +
       ring(150, 118, 80, 20, 18, false, 0.95) +
+      candles() +
       ring(150, 118, 80, 20, 18, true, 1) +
       ring(150, 246, 82, 18, 16, true, 1.05) +
       // pink bows on the cake
-      '<use href="#bow" x="118" y="70" width="60" height="51" style="--bow:#f3aab5;--bow-dark:#d98a98;--bow-hi:#fbd3d9" transform="rotate(8 148 95)"/>' +
       '<use href="#bow" x="38" y="96" width="54" height="46" style="--bow:#f3aab5;--bow-dark:#d98a98;--bow-hi:#fbd3d9" transform="rotate(-28 65 119)"/>' +
       '<use href="#bow" x="206" y="102" width="54" height="46" style="--bow:#f3aab5;--bow-dark:#d98a98;--bow-hi:#fbd3d9" transform="rotate(26 233 125)"/>' +
       '<use href="#bow" x="122" y="156" width="56" height="48" style="--bow:#f3aab5;--bow-dark:#d98a98;--bow-hi:#fbd3d9"/>';

@@ -20,6 +20,7 @@
   <svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 
   <div class="bg" aria-hidden="true"></div>
+  <div class="glows" aria-hidden="true"><i></i><i></i><i></i></div>
   <canvas id="hearts" aria-hidden="true"></canvas>
   <div class="flash" aria-hidden="true"></div>
 
@@ -62,6 +63,8 @@
         <path d="M.5 0 V399.5 H599.5 V0" fill="none" stroke="#8f1d2c" stroke-width="1.2" vector-effect="non-scaling-stroke" opacity=".55"/>
       </svg>
 
+      <p class="env__to" id="envTo" hidden></p>
+
       <div class="env__flap" id="envFlap">
         <svg viewBox="0 0 600 262" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 0 L600 0 L300 252 Z" fill="#f8ede7"/>
@@ -103,6 +106,14 @@
         <path class="frame-fill" id="frameFill"/>
         <path class="frame-ribbon" id="frameRibbon"/>
         <path class="frame-ribbon frame-ribbon--hi" id="frameRibbonHi"/>
+        <path class="frame-stitch" id="frameStitch" transform="translate(500 700) scale(.92 .945) translate(-500 -700)"/>
+      </svg>
+      <svg class="charm" id="charm" viewBox="0 0 80 96" aria-hidden="true">
+        <path d="M40 0 V14" stroke="#8f1d2c" stroke-width="2"/>
+        <circle cx="40" cy="16" r="4" fill="none" stroke="#8f1d2c" stroke-width="2"/>
+        <use href="#heart" x="6" y="20" width="68" height="60" fill="#8f1d2c"/>
+        <use href="#heart" x="12" y="25.5" width="56" height="49" fill="none" stroke="#e7a6ae" stroke-width=".2"/>
+        <text x="40" y="58" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" font-size="26" fill="#fbf6f0">14</text>
       </svg>
       <svg class="bow bow--tl" viewBox="0 0 200 170" aria-hidden="true"><use href="#bow"/></svg>
       <svg class="bow bow--tr" viewBox="0 0 200 170" aria-hidden="true"><use href="#bow"/></svg>
@@ -110,6 +121,7 @@
       <svg class="bow bow--br" viewBox="0 0 200 170" aria-hidden="true"><use href="#bow"/></svg>
 
       <div class="card__content">
+        <p class="greeting" id="greeting" data-reveal hidden></p>
         <p class="kicker" data-reveal>You're invited!</p>
 
         <h1 class="title">
@@ -140,24 +152,78 @@
             <span class="rule" data-reveal aria-hidden="true"></span>
           </dl>
 
-          <svg class="cake" id="cake" viewBox="0 0 300 330" role="img" aria-label="Illustrated birthday cake with burgundy piping, pink bows and little hearts" data-reveal></svg>
+          <div class="cake-wrap" data-reveal>
+            <svg class="cake" id="cake" viewBox="0 0 300 330" role="button" tabindex="0" aria-label="Birthday cake with three lit candles. Press to blow them out."></svg>
+            <p class="cake-hint" id="cakeHint">Tap the cake to make a wish</p>
+          </div>
         </div>
+
+        <section class="countdown" id="countdown" data-reveal aria-label="Countdown to the party">
+          <p class="countdown__label" id="cdLabel">The party starts in</p>
+          <div class="countdown__grid" id="cdGrid">
+            <div class="cd"><span class="cd__num" data-unit="d">00</span><span class="cd__unit">Days</span></div>
+            <div class="cd"><span class="cd__num" data-unit="h">00</span><span class="cd__unit">Hours</span></div>
+            <div class="cd"><span class="cd__num" data-unit="m">00</span><span class="cd__unit">Mins</span></div>
+            <div class="cd"><span class="cd__num" data-unit="s">00</span><span class="cd__unit">Secs</span></div>
+          </div>
+          <p class="countdown__state" id="cdState" hidden></p>
+        </section>
 
         <p class="closing" data-reveal>Hope to see you there!</p>
       </div>
     </article>
 
     <div class="actions" data-reveal>
-      <a class="btn" href="poster/aayushi-birthday-poster.png" download>
+      <div class="cal">
+        <button class="btn" id="calBtn" type="button" aria-expanded="false" aria-controls="calMenu">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="M16 19h6"/><path d="M19 16v6"/></svg>
+          Add to calendar
+        </button>
+        <div class="cal__menu" id="calMenu" hidden>
+          <a id="gcalLink" href="#" target="_blank" rel="noopener">Google Calendar</a>
+          <button id="icsBtn" type="button">Apple / Outlook (.ics)</button>
+        </div>
+      </div>
+      <button class="btn" id="shareBtn" type="button">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg>
+        Share
+      </button>
+      <a class="btn btn--ghost" href="poster/aayushi-birthday-poster.png" download>
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
-        Save invitation (image)
+        Save image
       </a>
       <a class="btn btn--ghost" href="poster/aayushi-birthday-poster.pdf" download>
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
-        Print version (PDF)
+        Print PDF
       </a>
     </div>
   </main>
+
+  <!-- ============ Share sheet ============ -->
+  <dialog class="sheet" id="shareSheet" aria-labelledby="sheetTitle">
+    <form method="dialog" class="sheet__inner">
+      <button class="sheet__close" value="close" aria-label="Close">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <svg class="sheet__bow" viewBox="0 0 200 170" aria-hidden="true"><use href="#bow"/></svg>
+      <h2 class="sheet__title" id="sheetTitle">Send the invitation</h2>
+      <p class="sheet__text">Type a friend's name and their envelope will be addressed to them.</p>
+      <label class="field">
+        <span>Friend's name <small>(optional)</small></span>
+        <input id="guestName" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Riya">
+      </label>
+      <div class="link-box"><span id="shareUrl"></span></div>
+      <div class="sheet__actions">
+        <button type="button" class="btn" id="copyLink">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          Copy link
+        </button>
+        <button type="button" class="btn btn--ghost" id="nativeShare" hidden>Share…</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/confetti.browser.min.js"></script>
